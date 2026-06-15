@@ -1,29 +1,47 @@
 import './style.css';
 
-// Initialize Lucide icons
-// We wait for DOM content loaded just to be safe, though module is deferred.
+// Initialize
 const init = () => {
+    // 1. Initialize Icons
     if (window.lucide) {
         window.lucide.createIcons();
     }
 
-    // Calendly integration
-    const startTrialButtons = document.querySelectorAll('a[href="#start-trial"]');
-    // Using a demo URL or the user provided one (none provided yet, so placeholder)
-    const CALENDLY_URL = 'https://calendly.com/';
+    // 2. Mobile Menu Logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
 
-    startTrialButtons.forEach(button => {
-        button.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (window.Calendly) {
-                window.Calendly.initPopupWidget({
-                    url: CALENDLY_URL
-                });
+    if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            
+            // Toggle Menu Visibility
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                // Change icon to X
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
             } else {
-                console.warn('Calendly widget not loaded yet');
+                mobileMenu.classList.add('translate-x-full');
+                // Change icon back to Menu
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
             }
+            
+            // Re-render icons for the new X or Menu icon
+            if (window.lucide) window.lucide.createIcons();
         });
-    });
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                if (window.lucide) window.lucide.createIcons();
+            });
+        });
+    }
 };
 
 if (document.readyState === 'loading') {

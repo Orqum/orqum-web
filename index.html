@@ -1,383 +1,439 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orqum.ai | The "Cursor" for Observability</title>
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
-    <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orqum.ai — The AI Workspace.</title>
+<meta name="description" content="Orqum is building the AI Workspace — at 10x lesser cost. Currently in stealth. Join the waitlist.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #05080a;
+    --bg-soft: #0a1014;
+    --line: rgba(34, 211, 238, 0.12);
+    --line-strong: rgba(34, 211, 238, 0.3);
+    --cyan: #22d3ee;
+    --cyan-dim: #67e8f9;
+    --text: #e6edf0;
+    --muted: #8b9ba3;
+    --mono: "SF Mono", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, black 0%, transparent 75%);
+  }
+  .glow {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,238,0.10) 0%, transparent 65%);
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 
+  header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px clamp(24px, 6vw, 72px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    display: block;
+    object-fit: contain;
+  }
+  .brand span {
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .stealth-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--cyan);
+    border: 1px solid var(--line-strong);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(34,211,238,0.05);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,211,238,0.5); }
+    50% { opacity: 0.5; box-shadow: 0 0 0 6px rgba(34,211,238,0); }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(48px, 10vh, 120px) 24px 80px;
+    text-align: center;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .kicker b { color: var(--cyan); font-weight: 500; }
+  h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+  h1 .accent {
+    background: linear-gradient(100deg, var(--cyan) 0%, #7dd3fc 50%, var(--cyan-dim) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    font-size: clamp(17px, 2.2vw, 21px);
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto 48px;
+  }
+  .sub strong { color: var(--text); font-weight: 600; }
+
+  .ctas {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 72px;
+  }
+  .btn {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--cyan); color: #04181d;
+    box-shadow: 0 0 32px rgba(34,211,238,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(34,211,238,0.4); }
+  .btn-ghost {
+    background: transparent; color: var(--text); border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { background: rgba(34,211,238,0.06); transform: translateY(-2px); }
+
+  /* terminal teaser */
+  .terminal {
+    text-align: left;
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 40px rgba(34,211,238,0.06);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .term-bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #1f2a30;
+    display: inline-block;
+  }
+  .term-bar span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 10px;
+  }
+  .term-body {
+    padding: 22px 24px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 2;
+    color: var(--muted);
+  }
+  .term-body .p { color: var(--cyan); }
+  .term-body .ok { color: #4ade80; }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--cyan);
+    vertical-align: middle; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--cyan); }
+
+  /* modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(3,6,8,0.8);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 60px rgba(34,211,238,0.08);
+    animation: rise 0.25s ease;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .modal-sm { max-width: 440px; padding: 36px; }
+  .modal h2 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .modal p.hint { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+  .close {
+    position: absolute; top: 14px; right: 14px;
+    background: none; border: none; color: var(--muted); font-size: 22px;
+    cursor: pointer; line-height: 1; padding: 6px;
+  }
+  .close:hover { color: var(--text); }
+  .field { margin-bottom: 18px; text-align: left; }
+  .field label {
+    display: block; font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%; background: var(--bg); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 13px 14px; color: var(--text);
+    font-size: 15px; font-family: var(--sans); outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,0.12); }
+  .field input::placeholder { color: #4a5a62; }
+  .field .err { color: #f87171; font-size: 12px; margin-top: 6px; display: none; }
+  .modal .btn-primary { width: 100%; justify-content: center; margin-top: 6px; }
+  .fine { font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center; }
+
+  @media (max-width: 540px) {
+    .ctas .btn { width: 100%; justify-content: center; }
+    .stealth-tag { display: none; }
+  }
+</style>
 </head>
+<body>
 
-<body class="bg-black text-white selection:bg-purple-500/30 font-sans antialiased overflow-x-hidden">
+<div class="grid-bg"></div>
+<div class="glow"></div>
 
-    <!-- Navigation -->
-    <nav
-        class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-black/50 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <!-- LOGO: Ensure your file is named logo.png and is in the same folder -->
-                <!-- If the logo doesn't load, it falls back to the text "Orqum.ai" -->
-                <img src="/icon.svg" alt="Orqum Logo" class="h-10 w-auto">
-                <!-- <div class="text-2xl font-bold text-white tracking-tight">Orqum.ai</div> -->
-                <span class="text-2xl font-bold text-slate-500 tracking-tight">Orqum.ai</span>
-            </div>
+<header>
+  <a class="brand" href="/">
+    <img src="/icon.svg" alt="Orqum Logo" onerror="this.onerror=null;this.src='public/icon.svg'">
+    <span>Orqum.ai</span>
+  </a>
+  <div class="stealth-tag"><span class="dot"></span>Stealth Mode</div>
+</header>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="#problem" class="hover:text-white transition">The Problem</a>
-                <a href="#solution" class="hover:text-white transition">How it works</a>
-                <a href="#pricing" class="hover:text-white transition">Pricing</a>
-            </div>
+<main>
+  <p class="kicker">// Building in <b>stealth</b></p>
+  <h1>The AI Workspace.<br><span class="accent">At 10x lesser cost.</span></h1>
+  <p class="sub">
+    We're re-engineering how teams work with AI — same power, a fraction of the price.
+    <strong>Details are under wraps.</strong> Early access is not.
+  </p>
 
-            <!-- <a href="mailto:ask@orqum.ai"
-                class="hidden md:block px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition shadow-lg shadow-indigo-900/20">
-                Get Early Access
-            </a> -->
-        </div>
-    </nav>
+  <div class="ctas">
+    <button class="btn btn-primary" onclick="openModal('waitlist')">Join Waitlist →</button>
+    <button class="btn btn-ghost" onclick="openModal('call')">Know more on a call</button>
+  </div>
 
-    <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
-        <!-- Background Glows -->
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-indigo-600/20 rounded-[100%] blur-[100px] -z-10 pointer-events-none">
-        </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="term-bar"><i></i><i></i><i></i><span>orqum — stealth</span></div>
+    <div class="term-body">
+      <div><span class="p">➜</span> orqum status</div>
+      <div>&gt;&gt; build: <span class="ok">in progress</span></div>
+      <div>&gt;&gt; cost_factor: <span class="p">0.1x</span></div>
+      <div>&gt;&gt; launch: [REDACTED]</div>
+      <div><span class="p">➜</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</main>
 
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <!-- <div
-                class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 bg-indigo-950/40 text-indigo-300 rounded-full text-sm font-medium border border-indigo-500/20">
-                <span class="relative flex h-2 w-2">
-                    <span
-                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                </span>
-                Now accepting design partners
-            </div> -->
+<footer>
+  © 2026 Aigri Enterprises. All rights reserved. · <a href="mailto:komal@orqum.ai">sales@orqum.ai</a>
+</footer>
 
-            <h1 class="text-5xl md:text-7xl font-bold text-white mb-8 leading-tight tracking-tight">
-                The <span class="gradient-text">"Cursor"</span> for <br>Observability.
-            </h1>
+<!-- Waitlist modal -->
+<div class="modal-overlay" id="waitlist" onclick="overlayClose(event, 'waitlist')">
+  <div class="modal modal-sm">
+    <button class="close" onclick="closeModal('waitlist')" aria-label="Close">×</button>
+    <h2>Join the waitlist</h2>
+    <p class="hint">Be first in line when we come out of stealth.</p>
+    <form id="waitlistForm" novalidate>
+      <div class="field">
+        <label for="wl-name">Name</label>
+        <input id="wl-name" name="name" type="text" placeholder="Jane Doe" required>
+        <div class="err">Please enter your name.</div>
+      </div>
+      <div class="field">
+        <label for="wl-email">Official email</label>
+        <input id="wl-email" name="email" type="email" placeholder="jane@company.com" required>
+        <div class="err" id="wl-email-err">Please use your official (work) email.</div>
+      </div>
+      <div class="field">
+        <label for="wl-phone">Phone</label>
+        <input id="wl-phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+        <div class="err">Please enter your phone number.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Request Access</button>
+      <p class="fine">This opens your email client — hit send and you're in.</p>
+    </form>
+  </div>
+</div>
 
-            <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Your always-on AI Engineer that detects, diagnoses, and debugs across your entire stack - GitHub, Jira,
-                CloudWatch etc.
-            </p>
+<!-- Call booking modal -->
+<div class="modal-overlay" id="call" onclick="overlayClose(event, 'call')">
+  <div class="modal modal-sm" style="text-align:center;">
+    <button class="close" onclick="closeModal('call')" aria-label="Close">×</button>
+    <h2 style="margin-bottom:12px;">Book a call</h2>
+    <p class="hint">Pick a time that works for you — takes 30 seconds.</p>
+    <a class="btn btn-primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ02HiRodsRHoUxOHro45uNsiuobozwRkr7psnOS3MBr3z8Rg1s1QN9jddMeM2m1DSzZrWKZbYjA?gv=true" target="_blank" rel="noopener" style="display:inline-flex;justify-content:center;width:100%;margin-top:4px;">Open Booking Calendar →</a>
+    <p class="fine" style="margin-top:14px;">Opens in a new tab · Google Calendar</p>
+  </div>
+</div>
 
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="https://calendar.app.google/P6raqUoSMVzjL3q86" target="_blank"
-                    class="w-full sm:w-auto px-8 py-4 bg-white text-slate-900 font-bold rounded-xl hover:bg-slate-200 transition flex items-center justify-center gap-2">
-                    Start 15-Day Free Trial
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-                <a href="#solution"
-                    class="w-full sm:w-auto px-8 py-4 bg-white/5 text-white font-medium rounded-xl border border-white/10 hover:bg-white/10 transition backdrop-blur-sm">
-                    How it works
-                </a>
-            </div>
+<script>
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function overlayClose(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') ['waitlist', 'call'].forEach(closeModal);
+  });
 
-            <!-- Tech Stack Logos (Optional Visual Trust) -->
-            <div class="mt-16 flex justify-center gap-8 opacity-40 grayscale">
-                <div class="flex items-center gap-2"><i data-lucide="github" class="w-5 h-5"></i> GitHub</div>
-                <div class="flex items-center gap-2"><i data-lucide="trello" class="w-5 h-5"></i> Jira</div>
-                <div class="flex items-center gap-2"><i data-lucide="slack" class="w-5 h-5"></i> Slack</div>
-                <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-5 h-5"></i> CloudWatch</div>
-            </div>
-        </div>
-    </header>
+  var FREE_DOMAINS = ['gmail.com','yahoo.com','outlook.com','hotmail.com','icloud.com','aol.com','proton.me','protonmail.com','live.com','msn.com','rediffmail.com','ymail.com'];
 
-    <!-- The Problem Section -->
-    <section id="problem" class="py-24 bg-[#0B0F19]">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Anatomy of an Engineering Crisis</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto">You cannot maintain quality using manual processes in the
-                    age of AI-driven velocity.</p>
-            </div>
+  document.getElementById('waitlistForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('wl-name');
+    var email = document.getElementById('wl-email');
+    var phone = document.getElementById('wl-phone');
+    var ok = true;
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
-                    <div
-                        class="w-12 h-12 bg-red-500/10 flex items-center justify-center rounded-lg mb-6 border border-red-500/20">
-                        <i data-lucide="users" class="w-6 h-6 text-red-500"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">The Governance Drain</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm">Tracking stability manually requires ~1 TPM per 20
-                        devs. Without this, leaders fly blind into preventable escalations.</p>
-                </div>
+    [name, email, phone].forEach(function (f) {
+      var err = f.parentElement.querySelector('.err');
+      err.style.display = 'none';
+      f.style.borderColor = '';
+    });
 
-                <!-- Card 2 -->
-                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
-                    <div
-                        class="w-12 h-12 bg-purple-500/10 flex items-center justify-center rounded-lg mb-6 border border-purple-500/20">
-                        <i data-lucide="sparkles" class="w-6 h-6 text-purple-500"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">The "Vibe Coding" Risk</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm">AI generates 60% of code. It looks right but
-                        creates fragile "Vibe Architecture" that humans can't scale to review.</p>
-                </div>
+    if (!name.value.trim()) { showErr(name); ok = false; }
 
-                <!-- Card 3 -->
-                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
-                    <div
-                        class="w-12 h-12 bg-indigo-500/10 flex items-center justify-center rounded-lg mb-6 border border-indigo-500/20">
-                        <i data-lucide="microscope" class="w-6 h-6 text-indigo-500"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">The "Debugging" Hell</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm">Tracing bugs is a context-switching nightmare.
-                        Developers burn hours bouncing between logs, code, and tickets just to find the "why".</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    var emailVal = email.value.trim().toLowerCase();
+    var emailErr = document.getElementById('wl-email-err');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      emailErr.textContent = 'Please enter a valid email address.';
+      showErr(email); ok = false;
+    } else if (FREE_DOMAINS.indexOf(emailVal.split('@')[1]) !== -1) {
+      emailErr.textContent = 'Please use your official (work) email.';
+      showErr(email); ok = false;
+    }
 
-    <!-- The Solution / Demo -->
-    <section id="solution" class="py-24 relative overflow-hidden">
-        <div class="absolute inset-0 bg-indigo-900/5 -skew-y-3 z-0"></div>
+    if (!phone.value.trim()) { showErr(phone); ok = false; }
+    if (!ok) return;
 
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="flex flex-col lg:flex-row items-center gap-16">
-                <!-- Left Content -->
-                <div class="lg:w-1/2">
-                    <div
-                        class="inline-block px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full text-xs font-bold mb-4 border border-indigo-500/20">
-                        AGENTIC GOVERNANCE</div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">3 Loops to Fix Quality</h2>
-                    <p class="text-lg text-slate-400 mb-10">
-                        Orqum is the "Agentic Engineering Manager" that closes the loop on quality, culture, and
-                        velocity.
-                    </p>
+    var subject = encodeURIComponent('Waitlist Request — Orqum.ai');
+    var body = encodeURIComponent(
+      'Hi Orqum team,\n\nPlease add me to the waitlist.\n\n' +
+      'Name: ' + name.value.trim() + '\n' +
+      'Official email: ' + email.value.trim() + '\n' +
+      'Phone: ' + phone.value.trim() + '\n\nThanks!'
+    );
+    window.location.href = 'mailto:sales@orqum.ai?subject=' + subject + '&body=' + body;
+  });
 
-                    <div class="space-y-8">
-                        <div class="flex gap-4 group">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 border border-green-500/20">
-                                1
-                            </div>
-                            <div>
-                                <strong class="text-white block text-lg mb-1">Corrective Loop</strong>
-                                <span class="text-slate-400 text-sm leading-relaxed">
-                                    <strong>Detect & Explain:</strong> We correlate Redis logs to Hotfix PRs instantly.
-                                    <br><strong>Coach:</strong> Automated mentor intervenes in PRs if standards are
-                                    skipped.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4 group">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 border border-blue-500/20">
-                                2
-                            </div>
-                            <div>
-                                <strong class="text-white block text-lg mb-1">Reinforcing Loop</strong>
-                                <span class="text-slate-400 text-sm leading-relaxed">Flags positive trends and prompts
-                                    leaders to send data-backed kudos, recognizing "invisible work" like paying down
-                                    debt.</span>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4 group">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 border border-purple-500/20">
-                                3
-                            </div>
-                            <div>
-                                <strong class="text-white block text-lg mb-1">Accountability Loop</strong>
-                                <span class="text-slate-400 text-sm leading-relaxed">The Holy Grail: Maps production
-                                    issues directly to specific PRs, fixing quality culture at the source.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Content: Contextual Intelligence Demo -->
-                <div class="lg:w-1/2 w-full">
-                    <div
-                        class="bg-[#1e293b] rounded-xl border border-slate-700 shadow-2xl overflow-hidden font-mono text-sm relative">
-                        <!-- Terminal Header -->
-                        <div class="bg-[#0f172a] px-4 py-3 flex items-center gap-2 border-b border-slate-700">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                            <div class="ml-2 text-slate-500 text-xs">orqum-agent — Contextual Intelligence</div>
-                        </div>
-
-                        <!-- Terminal Body -->
-                        <div class="p-6 text-slate-300 space-y-4 min-h-[400px]">
-                            <div class="flex">
-                                <span class="text-green-400 mr-2">➜</span>
-                                <span class="text-slate-100">orqum analyze --incident=SEV-1-DATADOG</span>
-                            </div>
-
-                            <div class="text-slate-500">Scanning CloudWatch, Sentry, and Jira... [Done]</div>
-
-                            <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
-                                <div class="text-indigo-400 font-bold mb-2">>> Contextual Diagnosis</div>
-                                <div class="text-slate-300 mb-2">
-                                    <span class="text-red-400">Alert:</span> 3 Sev2 issues open > 2 days.
-                                </div>
-                                <div class="text-slate-300 mb-2">
-                                    <span class="text-yellow-400">Tech Root:</span> Dynamic type exception in <span
-                                        class="text-white">AggregateReplyRate()</span> found in logs.
-                                </div>
-                                <div class="text-slate-300">
-                                    <span class="text-yellow-400">Process Root:</span> Traced to Hotfix <span
-                                        class="text-white">PR #12345</span>.
-                                    <br><span class="text-slate-500 text-xs ml-4">↳ Skipped regression suite.</span>
-                                    <br><span class="text-slate-500 text-xs ml-4">↳ Team Ad-hoc load is 60% (Burnout
-                                        risk).</span>
-                                </div>
-                            </div>
-
-                            <div class="flex">
-                                <span class="text-green-400 mr-2">➜</span>
-                                <span class="text-slate-100 animate-pulse-slow">Generating Fix...</span>
-                            </div>
-
-                            <div class="text-green-400">
-                                >> [Action]: Recommended automating hotfix regressions.
-                                <br>>> [Action]: Alerting Engineering Manager to rebalance sprint load.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="py-24 bg-[#0B0F19]">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Transparent Pricing</h2>
-                <p class="text-slate-400">Enterprise-grade governance for lean teams.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                <!-- Small Tier -->
-                <div class="glass-card p-8 rounded-2xl flex flex-col h-full">
-                    <div>
-                        <h3 class="text-lg font-bold text-white mb-1">Small Team</h3>
-                        <p class="text-xs text-slate-500 font-mono uppercase tracking-wide">&lt; 200 Developers</p>
-                        <div class="my-6 flex items-baseline gap-1">
-                            <span class="text-3xl font-bold text-white">$10k</span>
-                            <span class="text-slate-500 text-sm">/year</span>
-                        </div>
-                        <ul class="space-y-4 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> Full Stack Monitoring
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> Basic Coach Bot
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> Loop 1 (Corrective)
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-auto">
-                        <a href="mailto:sales@orqum.ai"
-                            class="block w-full text-center py-3 px-4 rounded-lg bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 transition font-medium text-sm">Contact
-                            Sales</a>
-                    </div>
-                </div>
-
-                <!-- Mid Market Tier -->
-                <div
-                    class="p-8 rounded-2xl bg-indigo-600/10 border border-indigo-500/50 relative flex flex-col h-full transform md:-translate-y-4 shadow-2xl shadow-indigo-900/20">
-                    <div
-                        class="absolute top-0 right-0 bg-indigo-600 text-[10px] font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg text-white uppercase tracking-wider">
-                        Most Popular</div>
-                    <div>
-                        <h3 class="text-lg font-bold text-white mb-1">Mid-Market</h3>
-                        <p class="text-xs text-indigo-300 font-mono uppercase tracking-wide">200-500 Developers</p>
-                        <div class="my-6 flex items-baseline gap-1">
-                            <span class="text-3xl font-bold text-white">$24k</span>
-                            <span class="text-slate-500 text-sm">/year</span>
-                        </div>
-                        <ul class="space-y-4 text-slate-200 text-sm mb-8">
-                            <li class="flex items-center gap-3">
-                                <div class="bg-indigo-500 rounded-full p-0.5"><i data-lucide="check"
-                                        class="w-3 h-3 text-white"></i></div> <strong>All 3 Agentic Loops</strong>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <div class="bg-indigo-500 rounded-full p-0.5"><i data-lucide="check"
-                                        class="w-3 h-3 text-white"></i></div> Custom Rule Sets
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <div class="bg-indigo-500 rounded-full p-0.5"><i data-lucide="check"
-                                        class="w-3 h-3 text-white"></i></div> Slack & Jira Integration
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <div class="bg-indigo-500 rounded-full p-0.5"><i data-lucide="check"
-                                        class="w-3 h-3 text-white"></i></div> Priority Support
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-auto">
-                        <a href="mailto:sales@orqum.ai"
-                            class="block w-full text-center py-3 px-4 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition font-medium text-sm shadow-lg shadow-indigo-900/20">Get
-                            Started</a>
-                    </div>
-                </div>
-
-                <!-- Enterprise Tier -->
-                <div class="glass-card p-8 rounded-2xl flex flex-col h-full">
-                    <div>
-                        <h3 class="text-lg font-bold text-white mb-1">Enterprise</h3>
-                        <p class="text-xs text-slate-500 font-mono uppercase tracking-wide">&gt; 500 Developers</p>
-                        <div class="my-6 flex items-baseline gap-1">
-                            <span class="text-3xl font-bold text-white">$70k</span>
-                            <span class="text-slate-500 text-sm">/year</span>
-                        </div>
-                        <ul class="space-y-4 text-slate-300 text-sm mb-8">
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> Unlimited Data Retention
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> On-premise / VPC
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <i data-lucide="check" class="w-4 h-4 text-slate-500"></i> Dedicated Success Manager
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-auto">
-                        <a href="mailto:sales@orqum.ai"
-                            class="block w-full text-center py-3 px-4 rounded-lg bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 transition font-medium text-sm">Contact
-                            Sales</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-[#05080f] py-12 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-3">
-                <img src="/icon.svg" alt="Orqum Logo" class="h-10 w-auto grayscale opacity-70">
-                <span class="font-bold text-slate-500">Orqum.ai</span>
-            </div>
-            <div class="text-slate-500 text-sm">
-                &copy; 2026 Aigri Enterprises. All rights reserved.
-            </div>
-            <!-- <div class="flex gap-6">
-                <a href="#" class="text-slate-500 hover:text-white transition"><i data-lucide="github"
-                        class="w-5 h-5"></i></a>
-                <a href="#" class="text-slate-500 hover:text-white transition"><i data-lucide="twitter"
-                        class="w-5 h-5"></i></a>
-                <a href="#" class="text-slate-500 hover:text-white transition"><i data-lucide="linkedin"
-                        class="w-5 h-5"></i></a>
-            </div> -->
-        </div>
-    </footer>
-
-    <!-- Initialize Icons -->
-    <script type="module" src="/src/main.js"></script>
+  function showErr(f) {
+    f.style.borderColor = '#f87171';
+    f.parentElement.querySelector('.err').style.display = 'block';
+  }
+</script>
 </body>
-
 </html>
